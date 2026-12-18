@@ -2079,11 +2079,13 @@ try{var bt=localStorage.getItem("boo-theme");if(bt!=="day"&&bt!=="night"){bt=win
   :root { --line:#3d2f73; --foam:#fdf4ff; --mist:#c9b8ec; --amber:#ff8fb8; --amber-ink:#43092a;
           --red:#ff7a6e; --bg:#17102b; --bg2:#2a1c52; --surface:#241a45; --surface2:#2f2260;
           --input:#1d1438; --tile:#120c26; --chip:rgba(36,26,69,.82); --teal:#5eead4;
-          --dot:rgba(255,143,184,.16); --dot2:rgba(94,234,212,.13); }
+          --dot:rgba(255,143,184,.16); --dot2:rgba(94,234,212,.13);
+          --fur1:#1d6f74; --fur2:#14555e; --spot:rgba(88,60,160,.55); --furline:rgba(255,255,255,.05); }
   html[data-theme="day"] { --line:#b9def5; --foam:#3a2b5c; --mist:#7a6fa8; --amber:#ff6fa5;
           --amber-ink:#ffffff; --red:#f0524a; --bg:#dff3ff; --bg2:#ffe9f4; --surface:#fffafd;
           --surface2:#ffe4f1; --input:#ffffff; --tile:#3a2b5c; --chip:rgba(255,255,255,.85);
-          --teal:#1fa8bd; --dot:rgba(255,111,165,.20); --dot2:rgba(94,200,216,.28); }
+          --teal:#1fa8bd; --dot:rgba(255,111,165,.20); --dot2:rgba(94,200,216,.28);
+          --fur1:#a8e6e0; --fur2:#7fd4dc; --spot:rgba(150,110,210,.38); --furline:rgba(255,255,255,.35); }
   html[lang="en"] body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
   body { margin:0; font-family:Vazirmatn,system-ui,Tahoma,sans-serif; color:var(--foam);
          height:100dvh; overflow:hidden; display:flex; flex-direction:column; background:#000; }
@@ -2571,6 +2573,26 @@ try{var bt=localStorage.getItem("boo-theme");if(bt!=="day"&&bt!=="night"){bt=win
   #previewEmpty { background:color-mix(in srgb, var(--amber) 14%, var(--surface));
             border-color:color-mix(in srgb, var(--amber) 65%, transparent); color:var(--amber); }
   html[data-theme="day"] .sheetWrap .backdrop { background:rgba(58,43,92,.45); }
+  /* خز سالیوان روی منوها: فیروزه‌ای با لکه‌های بنفش */
+  .sheetWrap .sheet, #controls, #floatChat, #reactBar .inner, #approveCard {
+    background:
+      radial-gradient(ellipse 46px 30px at 12% 18%, var(--spot) 0 60%, transparent 62%),
+      radial-gradient(ellipse 60px 38px at 84% 12%, var(--spot) 0 60%, transparent 62%),
+      radial-gradient(ellipse 52px 34px at 70% 82%, var(--spot) 0 60%, transparent 62%),
+      radial-gradient(ellipse 38px 26px at 24% 88%, var(--spot) 0 60%, transparent 62%),
+      radial-gradient(ellipse 30px 20px at 48% 46%, var(--spot) 0 60%, transparent 62%),
+      repeating-linear-gradient(96deg, var(--furline) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(84deg, rgba(0,0,0,.05) 0 1px, transparent 1px 7px),
+      linear-gradient(155deg, var(--fur1), var(--fur2));
+  }
+  html[data-theme="night"] .sheetWrap .sheet,
+  html[data-theme="night"] #controls,
+  html[data-theme="night"] #floatChat { color:#f2fbfa; }
+  html[data-theme="night"] .sheetWrap .sheet .hint { color:#cfeeea; }
+  .stepper, .toggleRow { background:var(--surface2); color:var(--foam); border-color:var(--line); }
+  html[data-theme="day"] .sheetWrap .sheet .hint { color:#5c4a8a; }
+  html[data-theme="day"] .sheetWrap .sheet .st { color:#5c4a8a; }
+
 </style>
 </head>
 <body>

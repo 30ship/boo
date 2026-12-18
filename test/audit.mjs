@@ -556,6 +556,9 @@ check("client stores resume token per room in sessionStorage",
     src.includes('html[data-theme="day"]') && src.includes('id="themeBtn"') &&
     src.includes('localStorage.setItem("boo-theme"') &&
     src.includes("--bg:#dff3ff") && src.includes("--bg:#17102b"));
+  check("client Sullivan fur menus",
+    src.includes("--fur1:#1d6f74") && src.includes("--fur1:#a8e6e0") &&
+    src.includes(".sheetWrap .sheet, #controls, #floatChat"));
   check("client classroom sheet present",
     src.includes('id="classSheet"') && src.includes('id="boardCanvas"') &&
     src.includes("function renderPoll()") && src.includes("function renderQa()"));
