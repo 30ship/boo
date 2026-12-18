@@ -1,0 +1,24 @@
+# کپی کن به wrangler.toml و مقادیر خودت را بگذار. هیچ کلید محرمانه‌ای اینجا نیست؛
+# کلیدها فقط به‌صورت secret گذاشته می‌شوند (دیپلوی اول با --secrets-file،
+# بعدها با `wrangler secret put`). نمونه‌ی کامل در README بخش «راه‌اندازی».
+name = "boo"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "CallRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CallRoom"]
+
+# secretهای اجباری (بدون این دو دیپلوی انجام نمی‌شود):
+#   SFU_APP_ID        شناسه‌ی SFU app در Cloudflare Realtime
+#   SFU_APP_SECRET    کلید محرمانه‌ی SFU app
+# secretهای اختیاری ولی پیشنهادی:
+#   TURN_KEY_ID       شناسه‌ی کلید TURN (بدون آن فقط STUN)
+#   TURN_KEY_SECRET   کلید محرمانه‌ی TURN
+[secrets]
+required = ["SFU_APP_ID", "SFU_APP_SECRET"]

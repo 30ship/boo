@@ -1,0 +1,15 @@
+.wrangler/
+.dev.vars
+node_modules/
+*.log
+# اسکریپت‌های دیپلوی شخصی؛ جزو ریپوی عمومی نیستند
+scripts/
+# secretها و کلیدها هرگز وارد گیت نمی‌شوند
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.dev.vars.*
+!.dev.vars.example
+*secrets*.env

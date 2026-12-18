@@ -1,0 +1,21 @@
+# Khras Telegram invite bot — separate Worker from the call app.
+# No Durable Objects, no bindings; safe to commit (no secrets here).
+# Deploy from this folder:  cd bot && wrangler deploy --secrets-file <file>
+# (see README.md — required secrets must ride along on the first deploy).
+name = "khras-bot"
+main = "bot.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Optional: your bot's username without @. When set, /khras@YourBot works in
+# groups; commands addressed to other bots are always ignored. When unset,
+# only the bare /khras form is accepted.
+# [vars]
+# BOT_USERNAME = "YourBot"
+
+# Required secrets (wrangler secret put, or --secrets-file on first deploy):
+#   BOT_TOKEN       token from BotFather
+#   APP_URL         bare https origin of your Khras, e.g. https://khras.example.workers.dev
+#   WEBHOOK_SECRET  random string, must match setWebhook's secret_token
+[secrets]
+required = ["BOT_TOKEN", "APP_URL", "WEBHOOK_SECRET"]

@@ -1,0 +1,12 @@
+# Secrets for Khras. The Deploy to Cloudflare button reads this file and
+# asks you to paste each value on the setup page. For local/manual deploys,
+# set them with `wrangler secret put <NAME>` instead. Never commit real values.
+#
+# Where to get them: Cloudflare dashboard -> Realtime -> create an SFU app
+# (gives App ID + App Secret) and, optionally, a TURN key (gives Key ID +
+# API token). Or just run ./setup.sh and it creates everything for you.
+SFU_APP_ID=
+SFU_APP_SECRET=
+# Optional but recommended (fallback for restrictive networks):
+TURN_KEY_ID=
+TURN_KEY_SECRET=

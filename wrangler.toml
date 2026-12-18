@@ -1,0 +1,23 @@
+# Boo — Cloudflare Worker config.
+# This file is safe to commit: it contains no secrets and no personal data.
+# Secrets are set with `wrangler secret put` (or pasted on the
+# Deploy to Cloudflare setup page). See README "Setup".
+name = "boo"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "CallRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CallRoom"]
+
+# Required secrets (the deploy button asks for these; TURN is optional and
+# only listed in .dev.vars.example):
+#   SFU_APP_ID      Cloudflare Realtime SFU app id
+#   SFU_APP_SECRET  Cloudflare Realtime SFU app secret
+[secrets]
+required = ["SFU_APP_ID", "SFU_APP_SECRET"]

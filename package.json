@@ -1,0 +1,28 @@
+{
+  "cloudflare": {
+    "bindings": {
+      "SFU_APP_ID": {
+        "description": "Cloudflare Realtime **SFU App ID**. Create it in the dashboard under **Realtime**, or run `./setup.sh` to create everything automatically."
+      },
+      "SFU_APP_SECRET": {
+        "description": "Cloudflare Realtime **SFU App Secret** (shown once when the SFU app is created)."
+      },
+      "TURN_KEY_ID": {
+        "description": "Optional but recommended: **TURN Key ID** from **Realtime** in the dashboard. Lets calls work on restrictive networks."
+      },
+      "TURN_KEY_SECRET": {
+        "description": "Optional: **TURN API token** shown once when the TURN key is created."
+      }
+    }
+  },
+  "description": "Boo — free group call classroom on Cloudflare Workers + Realtime SFU",
+  "license": "MIT",
+  "name": "boo",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "setup": "./setup.sh",
+    "test": "node test/bot.mjs && node test/e2ee.mjs && node test/password.mjs && ./setup.sh --self-test"
+  },
+  "type": "module"
+}
