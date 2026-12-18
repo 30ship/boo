@@ -1722,10 +1722,11 @@ const ICONS = {
 };
 
 const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" role="img" aria-label="Boo">
-  <rect width="38" height="38" rx="9" fill="#000000"/>
-  <circle cx="11" cy="11" r="8" fill="none" stroke="#ffb84d" stroke-width="3"/>
-  <circle cx="27" cy="27" r="8" fill="none" stroke="#f5f5f5" stroke-width="3"/>
-  <circle cx="19" cy="19" r="3.5" fill="#f5f5f5"/>
+  <rect width="38" height="38" rx="9" fill="#241a45"/>
+  <rect x="10" y="4" width="18" height="30" rx="8" fill="#ff8fb8"/>
+  <rect x="13.5" y="7.5" width="11" height="23" rx="5.5" fill="#5ec8d8"/>
+  <circle cx="24.5" cy="19" r="1.8" fill="#fff3f8"/>
+  <path d="M17.5 11a3.2 3.2 0 1 0 3 4.6 2.6 2.6 0 1 1-3-4.6z" fill="#fff3f8"/>
 </svg>`;
 
 const MANIFEST = JSON.stringify({
@@ -1737,8 +1738,8 @@ const MANIFEST = JSON.stringify({
   start_url: "/",
   scope: "/",
   display: "standalone",
-  background_color: "#000000",
-  theme_color: "#000000",
+  background_color: "#241a45",
+  theme_color: "#241a45",
   icons: [
     { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
     { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
@@ -1748,7 +1749,7 @@ const MANIFEST = JSON.stringify({
 
 // سرویس‌ورکر فقط پوسته‌ی برنامه را کش می‌کند؛ هرگز رسانه یا API را نه.
 const SW_JS = `
-const CACHE = "khras-shell-v3";
+const CACHE = "boo-shell-v4";
 const SHELL = ["/", "/manifest.webmanifest", "/favicon.svg", "/icon-192.png",
   "/fonts/Vazirmatn-FD-Regular.woff2", "/fonts/Vazirmatn-FD-Bold.woff2"];
 self.addEventListener("install", (e) => {
@@ -2062,19 +2063,27 @@ const PAGE = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>بو — اتاق تماس و کلاس گروهی</title>
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#241a45">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<script>try{if(localStorage.getItem("tamas-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+<script>try{if(localStorage.getItem("tamas-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}
+try{var bt=localStorage.getItem("boo-theme");if(bt!=="day"&&bt!=="night"){bt=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"day":"night";}document.documentElement.dataset.theme=bt;}catch(e){document.documentElement.dataset.theme="night";}</script>
 <style>
   @font-face { font-family:Vazirmatn; src:url(/fonts/Vazirmatn-FD-Regular.woff2) format("woff2"); font-weight:400; font-display:swap; }
   @font-face { font-family:Vazirmatn; src:url(/fonts/Vazirmatn-FD-Bold.woff2) format("woff2"); font-weight:600 900; font-display:swap; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  :root { --line:#232323; --foam:#f5f5f5; --mist:#9a9a9a; --amber:#ffb84d; --amber-ink:#3a2403; --red:#ff6b5e; }
+  :root { --line:#3d2f73; --foam:#fdf4ff; --mist:#c9b8ec; --amber:#ff8fb8; --amber-ink:#43092a;
+          --red:#ff7a6e; --bg:#17102b; --bg2:#2a1c52; --surface:#241a45; --surface2:#2f2260;
+          --input:#1d1438; --tile:#120c26; --chip:rgba(36,26,69,.82); --teal:#5eead4;
+          --dot:rgba(255,143,184,.16); --dot2:rgba(94,234,212,.13); }
+  html[data-theme="day"] { --line:#b9def5; --foam:#3a2b5c; --mist:#7a6fa8; --amber:#ff6fa5;
+          --amber-ink:#ffffff; --red:#f0524a; --bg:#dff3ff; --bg2:#ffe9f4; --surface:#fffafd;
+          --surface2:#ffe4f1; --input:#ffffff; --tile:#3a2b5c; --chip:rgba(255,255,255,.85);
+          --teal:#1fa8bd; --dot:rgba(255,111,165,.20); --dot2:rgba(94,200,216,.28); }
   html[lang="en"] body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
   body { margin:0; font-family:Vazirmatn,system-ui,Tahoma,sans-serif; color:var(--foam);
          height:100dvh; overflow:hidden; display:flex; flex-direction:column; background:#000; }
@@ -2512,6 +2521,55 @@ const PAGE = `<!doctype html>
   .person { flex-wrap:wrap; }
   .person button.presenterBtn { background:rgba(123,228,149,.12); color:#7be495;
                border:1px solid rgba(123,228,149,.5); }
+
+  /* اتاق بو: روز و شب */
+  body, #joinBox, #grid { background:
+    radial-gradient(circle at 18% 22%, var(--dot) 0 7px, transparent 8px),
+    radial-gradient(circle at 82% 16%, var(--dot2) 0 6px, transparent 7px),
+    radial-gradient(circle at 68% 78%, var(--dot) 0 8px, transparent 9px),
+    radial-gradient(circle at 26% 84%, var(--dot2) 0 5px, transparent 6px),
+    linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%); }
+  header { background:linear-gradient(to bottom, color-mix(in srgb, var(--bg) 72%, transparent), transparent); }
+  header h1 { text-shadow:none; color:var(--foam); }
+  .mark i { border-color:var(--amber); }
+  .mark i:nth-child(2) { border-color:var(--teal); }
+  .mark i:nth-child(3) { background:var(--amber); }
+  #langBtn, #themeBtn { background:var(--chip); border:1px solid var(--line); color:var(--foam);
+             border-radius:999px; padding:7px 14px; font-size:13px; font-weight:700; flex:none; }
+  #themeBtn { margin-inline-start:auto; padding:7px 11px; font-size:15px; line-height:1; pointer-events:auto; }
+  #langBtn { margin-inline-start:0; }
+  body.incall #themeBtn { margin-inline-start:0; }
+  .sheetWrap .sheet { background:var(--surface); color:var(--foam); }
+  .sheetWrap .handle { background:var(--line); }
+  #controls { background:var(--chip); border-color:var(--line); }
+  #controls button { background:var(--surface2); color:var(--foam); }
+  #controls button.off { background:color-mix(in srgb, var(--red) 22%, var(--surface)); color:var(--red); }
+  #controls button.off small { color:var(--red); }
+  .tile { background:var(--tile); }
+  .actions button, .classTabs button, .statusRow button, .boardTools button.tool,
+  .person, .msg { background:var(--surface2); color:var(--foam); border-color:var(--line); }
+  .msg.me { background:color-mix(in srgb, var(--amber) 22%, var(--surface));
+            border-color:color-mix(in srgb, var(--amber) 55%, transparent); }
+  .classTabs button.active, .statusRow button.active, .actions button.active {
+            color:var(--amber); border-color:var(--amber);
+            background:color-mix(in srgb, var(--amber) 16%, var(--surface)); }
+  input, textarea, select { background:var(--input); color:var(--foam); border-color:var(--line); }
+  #floatChat { background:var(--chip); border-color:color-mix(in srgb, var(--amber) 55%, transparent); }
+  #toast span, #waiting span { background:var(--surface); color:var(--foam); border-color:var(--line); }
+  #lobbyToggles button, #roomHint .chip, #lobbySettingsBtn, #codeJoinBtn { background:var(--chip); color:var(--foam);
+            border-color:var(--line); }
+  #lobbyToggles button.active { color:var(--amber); border-color:var(--amber);
+            background:color-mix(in srgb, var(--amber) 18%, var(--surface)); }
+  .dot.on { background:var(--teal); }
+  .tile .badge { border-color:color-mix(in srgb, var(--amber) 55%, transparent); color:#ffd7e6; }
+  #boardCanvas { border-color:var(--line); }
+  html[data-theme="day"] #previewWrap { background:var(--bg2); }
+  #previewWrap { background:transparent; }
+  #joinBox::after { background:linear-gradient(to top,
+    color-mix(in srgb, var(--bg) 82%, transparent), transparent); }
+  #previewEmpty { background:color-mix(in srgb, var(--amber) 14%, var(--surface));
+            border-color:color-mix(in srgb, var(--amber) 65%, transparent); color:var(--amber); }
+  html[data-theme="day"] .sheetWrap .backdrop { background:rgba(58,43,92,.45); }
 </style>
 </head>
 <body>
@@ -2519,6 +2577,7 @@ const PAGE = `<!doctype html>
   <div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>
   <h1><span data-i18n="appName">بو</span><small data-i18n="tagline">اتاق تماس و کلاس گروهی خودمون</small></h1>
   <span id="status">آماده‌ای؟</span>
+  <button id="themeBtn" type="button" aria-label="Day / night">🌙</button>
   <button id="langBtn" type="button" aria-label="Language">EN</button>
 </header>
 <main>
@@ -3058,6 +3117,17 @@ if (!room || !/^[A-Za-z0-9-]{10,32}$/.test(room)) {
 $("roomHint").insertAdjacentHTML("afterbegin",
   '<button type="button" class="chip" id="roomChip"></button>');
 renderRoomChip(false);
+function syncThemeBtn() {
+  $("themeBtn").textContent =
+    document.documentElement.dataset.theme === "day" ? "☀️" : "🌙";
+}
+$("themeBtn").addEventListener("click", function () {
+  var next = document.documentElement.dataset.theme === "day" ? "night" : "day";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("boo-theme", next); } catch (e) {}
+  syncThemeBtn();
+});
+syncThemeBtn();
 $("langBtn").addEventListener("click", function () {
   lang = lang === "fa" ? "en" : "fa";
   try { localStorage.setItem("tamas-lang", lang); } catch (e) {}

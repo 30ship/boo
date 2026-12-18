@@ -552,6 +552,10 @@ check("client stores resume token per room in sessionStorage",
   check("client screen share resubscribes when tile missing",
     src.includes("e2.state.sharing && !e2.screenTile") &&
     src.includes("ui.video.muted = true;\n        ui.video.srcObject = entry.screenStream"));
+  check("client Boo day/night themes",
+    src.includes('html[data-theme="day"]') && src.includes('id="themeBtn"') &&
+    src.includes('localStorage.setItem("boo-theme"') &&
+    src.includes("--bg:#dff3ff") && src.includes("--bg:#17102b"));
   check("client classroom sheet present",
     src.includes('id="classSheet"') && src.includes('id="boardCanvas"') &&
     src.includes("function renderPoll()") && src.includes("function renderQa()"));
