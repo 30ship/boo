@@ -10,7 +10,6 @@ Boo is a Persian/English group call **classroom** on Cloudflare — up to 40 peo
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/30ship/boo)
 
-"Khras" means "conversation" in the Sistani (Zaboli) dialect.
 
 Our own group audio/video call room on Cloudflare — no account, no app install, just a link. The UI is available in Persian and English.
 
