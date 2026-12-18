@@ -28,8 +28,9 @@ const PW_PBKDF2_ITER = 100000; // سقف مجاز PBKDF2 در Workers
 const REACTIONS = ["❤️", "👍", "👏", "😂", "🎉"];
 const STATUSES = ["agree", "disagree", "faster", "slower", "away"];
 const BOARD_COLORS = ["#ffb84d", "#ffffff", "#7be495", "#6ec3ff", "#ff8a7a"];
+const DOOR_COLORS = ["pink", "mint", "sky", "lavender", "peach", "lemon"];
 const SLOTS = { audio: "audio", video: "video", screen: "video" };
-const DEFAULT_SETTINGS = { locked: false, maxPeers: MAX_PEERS, chatOn: true, e2ee: false, publicRoom: false, hasPassword: false };
+const DEFAULT_SETTINGS = { locked: false, maxPeers: MAX_PEERS, chatOn: true, e2ee: false, publicRoom: false, hasPassword: false, doorColor: "pink" };
 
 // تنظیمات اتاق فقط از میزبان پذیرفته می‌شود؛ مقادیر همیشه امن‌سازی می‌شوند.
 function sanitizeSettings(raw, base) {
@@ -40,6 +41,7 @@ function sanitizeSettings(raw, base) {
     if (typeof raw.e2ee === "boolean") s.e2ee = raw.e2ee;
     if (typeof raw.publicRoom === "boolean") s.publicRoom = raw.publicRoom;
     if (typeof raw.hasPassword === "boolean") s.hasPassword = raw.hasPassword;
+    if (DOOR_COLORS.includes(raw.doorColor)) s.doorColor = raw.doorColor;
     const max = Math.floor(Number(raw.maxPeers));
     if (Number.isFinite(max)) s.maxPeers = Math.min(MAX_PEERS, Math.max(2, max));
   }
@@ -597,6 +599,10 @@ export class CallRoom {
     const url = new URL(request.url);
 
     // --- نمونه‌های داخلی: شمارش مصرف ماهانه و محدودیت نرخ ---
+    if (url.pathname === "/door-get") {
+      const st = await this.getSettings();
+      return json({ doorColor: st.doorColor || "pink" });
+    }
     if (url.pathname === "/usage-get") {
       const minutes = (await this.ctx.storage.get(this.monthKey())) || 0;
       return json({ minutes });
@@ -1849,6 +1855,17 @@ export default {
         "Service-Worker-Allowed": "/",
       }) });
     }
+    if (url.pathname === "/api/door" && request.method === "GET") {
+      const code = url.searchParams.get("room") || "";
+      if (!ROOM_RE.test(code)) return json({ doorColor: "pink" });
+      if (!(await rateLimit(env, "door:" + (await ipHash(request)), 60, 60000))) {
+        return json({ doorColor: "pink" });
+      }
+      const stub = env.ROOMS.get(env.ROOMS.idFromName(code));
+      const data = await stub.fetch("https://internal/door-get")
+        .then((r) => r.json()).catch(() => ({}));
+      return json({ doorColor: DOOR_COLORS.includes(data.doorColor) ? data.doorColor : "pink" });
+    }
     if (url.pathname.startsWith("/api/")) return handleApi(request, env, url);
     if (url.pathname === "/" || url.pathname === "/index.html") {
       return new Response(PAGE, { headers: withSec({
@@ -2603,6 +2620,50 @@ try{var bt=localStorage.getItem("boo-theme");if(bt!=="day"&&bt!=="night"){bt=win
   #doorScene { position:absolute; top:0; inset-inline:0; width:100%;
     height:calc(100% - 210px); object-fit:cover; object-position:center 38%; }
   html[data-theme="day"] #doorScene { filter:brightness(1.28) saturate(.82); }
+  #stars { position:absolute; inset:0; pointer-events:none; opacity:0;
+    transition:opacity 1s; z-index:1;
+    background:
+      radial-gradient(3px 3px at 8% 12%, #fff 50%, transparent 51%),
+      radial-gradient(2.6px 2.6px at 22% 30%, #ffe9f4 50%, transparent 51%),
+      radial-gradient(3.4px 3.4px at 38% 8%, #fff 50%, transparent 51%),
+      radial-gradient(2.4px 2.4px at 55% 22%, #d9f6ff 50%, transparent 51%),
+      radial-gradient(3px 3px at 68% 10%, #fff 50%, transparent 51%),
+      radial-gradient(2.8px 2.8px at 82% 28%, #ffe9f4 50%, transparent 51%),
+      radial-gradient(3.6px 3.6px at 93% 14%, #fff 50%, transparent 51%),
+      radial-gradient(2.4px 2.4px at 15% 48%, #fff 50%, transparent 51%),
+      radial-gradient(2.8px 2.8px at 88% 46%, #d9f6ff 50%, transparent 51%),
+      radial-gradient(2.2px 2.2px at 47% 38%, #fff 50%, transparent 51%);
+    animation:twinkle 2.8s ease-in-out infinite alternate; }
+  html[data-theme="night"] #stars { opacity:1; filter:drop-shadow(0 0 4px #fff); }
+  @keyframes twinkle { from { filter:brightness(.75); } to { filter:brightness(1.3); } }
+  #doorTint { position:absolute; pointer-events:none; z-index:2; display:none;
+    border-radius:6px; mix-blend-mode:color; opacity:.72; }
+  #doorLight { position:absolute; pointer-events:none; z-index:2; opacity:0;
+    border-radius:6px; transition:opacity .45s;
+    background:radial-gradient(ellipse at center, #fff8e0 0%, #ffe9a8 55%, rgba(255,220,140,.25) 100%);
+    box-shadow:0 0 90px 34px rgba(255,232,170,.75); }
+  #doorPanel { position:absolute; pointer-events:none; z-index:3; opacity:0;
+    border-radius:6px; transform-origin:left center;
+    background:linear-gradient(100deg,#fff0f6,#ffd9ea 60%,#f6b8d0);
+    border:3px solid #e58bb2;
+    transition:transform .85s cubic-bezier(.3,.7,.3,1), opacity .2s; }
+  #joinBox.opening #doorPanel { opacity:1; transform:perspective(700px) rotateY(-74deg); }
+  #joinBox.opening #doorLight { opacity:1; }
+  #doorSwatches button { width:34px; height:34px; border-radius:50%; padding:0;
+    border:2px solid rgba(0,0,0,.18); }
+  #doorSwatches button.active { border-color:var(--foam); box-shadow:0 0 0 2px var(--amber); }
+  #laughMeter { position:fixed; z-index:22; inset-inline-start:14px;
+    top:calc(168px + env(safe-area-inset-top)); width:34px; height:118px;
+    border-radius:17px; border:2px solid #c99700; overflow:hidden;
+    background:rgba(20,20,20,.55); backdrop-filter:blur(4px); }
+  #laughMeter span { position:absolute; inset-inline:0; bottom:4px;
+    text-align:center; font-size:17px; }
+  #laughFill { position:absolute; inset-inline:0; bottom:0; height:0%;
+    background:linear-gradient(to top,#f5c518,#ffe066);
+    transition:height .4s ease; }
+  .confetti { position:fixed; z-index:60; top:-14px; width:9px; height:14px;
+    pointer-events:none; animation:confFall 2.4s ease-in forwards; }
+  @keyframes confFall { to { transform:translateY(105dvh) rotate(720deg); opacity:.85; } }
   #joinBox { background:var(--wall); }
   #joinBox::after { display:none; }
   #previewWrap { inset:auto; top:calc(66px + env(safe-area-inset-top));
@@ -2633,6 +2694,10 @@ try{var bt=localStorage.getItem("boo-theme");if(bt!=="day"&&bt!=="night"){bt=win
 <main>
   <section id="joinBox">
     <img id="doorScene" src="/door.webp?v=1" alt="" aria-hidden="true">
+    <div id="stars" aria-hidden="true"></div>
+    <div id="doorTint" aria-hidden="true"></div>
+    <div id="doorLight" aria-hidden="true"></div>
+    <div id="doorPanel" aria-hidden="true"></div>
     
     <div id="previewWrap"><video id="preview" autoplay playsinline muted></video>
       <div id="previewEmpty"><span id="previewAvatar">؟</span></div></div>
@@ -2673,6 +2738,7 @@ try{var bt=localStorage.getItem("boo-theme");if(bt!=="day"&&bt!=="night"){bt=win
 </div></div>
 <div id="e2eeBadge" hidden></div>
 <div id="usageBadge" hidden role="status"></div>
+<div id="laughMeter" hidden aria-hidden="true"><div id="laughFill"></div><span>😂</span></div>
 <div id="waiting"><span data-i18n="waiting">منتظر بقیه‌ایم؛ لینک اتاق رو بفرست</span></div>
 <div id="toast" role="status"><span></span></div>
 <div id="shareSheet" class="sheetWrap" hidden>
@@ -2811,6 +2877,16 @@ try{var bt=localStorage.getItem("boo-theme");if(bt!=="day"&&bt!=="night"){bt=win
       <div class="stepper"><span data-i18n="maxPeople">حداکثر نفرات</span>
         <span class="ctl"><button type="button" id="maxMinus" aria-label="-">−</button><b id="maxVal">8</b><button type="button" id="maxPlus" aria-label="+">+</button></span>
       </div>
+      <div class="stepper"><span data-i18n="doorColor">رنگ در</span>
+        <span class="ctl" id="doorSwatches">
+          <button type="button" data-door="pink" style="background:#ff8fb8" aria-label="pink"></button>
+          <button type="button" data-door="mint" style="background:#7be4c3" aria-label="mint"></button>
+          <button type="button" data-door="sky" style="background:#7ec8f7" aria-label="sky"></button>
+          <button type="button" data-door="lavender" style="background:#b79ced" aria-label="lavender"></button>
+          <button type="button" data-door="peach" style="background:#ffb27a" aria-label="peach"></button>
+          <button type="button" data-door="lemon" style="background:#ffe066" aria-label="lemon"></button>
+        </span>
+      </div>
       <button id="closeSettingsBtn" class="ghost"><span data-i18n="close">بستن</span></button>
     </div>
   </div>
@@ -2870,6 +2946,7 @@ var STRINGS = {
     title: "بو — اتاق تماس و کلاس گروهی", appName: "بو", tagline: "اتاق تماس و کلاس گروهی خودمون",
         namePh: "اسمت", joinBtn: "ورود به اتاق", guest: "مهمان", you: "تو",
     roomCode: "کد اتاق", copyCode: "کپی کد اتاق", copied: "کپی شد",
+        doorColor: "رنگ در", laughFull: "🎉 مخزن خنده پر شد!",
     joinByCode: "ورود با کد", codePh: "کد اتاق یا لینک دعوت",
     codeInvalid: "این کد درست نیست؛ کد اتاق رو کامل وارد کن یا لینک دعوت رو بچسبون.",
     codeSame: "الان توی همین اتاقی.",
@@ -2996,6 +3073,7 @@ var STRINGS = {
     title: "Boo — group call classroom", appName: "Boo", tagline: "Our own group call classroom",
         namePh: "Your name", joinBtn: "Join room", guest: "Guest", you: "you",
     roomCode: "Room code", copyCode: "Copy room code", copied: "Copied",
+        doorColor: "Door color", laughFull: "🎉 Laugh canister full!",
     joinByCode: "Join by code", codePh: "Room code or invite link",
     codeInvalid: "That code is not valid; enter the full room code or paste the invite link.",
     codeSame: "You are already in this room.",
@@ -3308,9 +3386,9 @@ function renderUsage() {
   badge.appendChild(hideBtn);
   badge.classList.toggle("warn", Number(u.percent) >= 85);
 }
-var presetSettings = { locked: false, maxPeers: 40, chatOn: true, e2ee: false, publicRoom: false, hasPassword: false };
+var presetSettings = { locked: false, maxPeers: 40, chatOn: true, e2ee: false, publicRoom: false, hasPassword: false, doorColor: "pink" };
 var lobbyPassword = "";
-var roomSettings = { locked: false, maxPeers: 40, chatOn: true, e2ee: false, publicRoom: false, hasPassword: false };
+var roomSettings = { locked: false, maxPeers: 40, chatOn: true, e2ee: false, publicRoom: false, hasPassword: false, doorColor: "pink" };
 var settingsMode = "lobby";
 var audioOnly = false, camWasOn = true, facing = "user", handUp = false;
 var lobbyMicOn = true, lobbyCamOn = true, micPublish = true, camPublish = true;
@@ -3887,7 +3965,9 @@ function applyRoomSettings(s) {
     e2ee: !!s.e2ee,
     publicRoom: !!s.publicRoom,
     hasPassword: !!s.hasPassword,
+    doorColor: DOOR_HEX[s.doorColor] ? s.doorColor : "pink",
   };
+  applyDoorColor(roomSettings.doorColor);
   roomLocked = roomSettings.locked;
   $("chatBtn").style.display = roomSettings.chatOn ? "" : "none";
   if (!roomSettings.chatOn) { $("chatSheet").hidden = true; $("floatChat").classList.remove("show"); }
@@ -3906,6 +3986,9 @@ function syncSettingsSheet() {
   $("setChatBtn").classList.toggle("active", s.chatOn);
   $("setChatState").textContent = s.chatOn ? t("on") : t("off");
   $("maxVal").textContent = s.maxPeers;
+  document.querySelectorAll("#doorSwatches button").forEach(function (b) {
+    b.classList.toggle("active", b.dataset.door === (s.doorColor || "pink"));
+  });
   $("setE2eeBtn").classList.toggle("active", !!s.e2ee);
   $("setE2eeState").textContent = s.e2ee ? t("on") : t("off");
   // وسط تماس عوض نمی‌شود؛ فقط سازنده‌ی اتاق در لابی انتخابش می‌کند.
@@ -4534,6 +4617,81 @@ lobbyReady = (async function () {
   } else { lobbyCamOn = false; camPublish = false; }
   syncLobby();
 })();
+
+var DOOR_HEX = { pink: "#ff8fb8", mint: "#3fd9a4", sky: "#4db2f0",
+  lavender: "#9a7be0", peach: "#ff9a4d", lemon: "#ffd21f" };
+function sceneMap() {
+  var box = $("joinBox"), img = $("doorScene");
+  if (!box || !img) return null;
+  var w = box.clientWidth, h = Math.max(0, box.clientHeight - 210);
+  var scale = Math.max(w / 1440, h / 810);
+  var dw = 1440 * scale, dh = 810 * scale;
+  return { ox: (w - dw) / 2, oy: (h - dh) * 0.38, dw: dw, dh: dh };
+}
+function placeSceneOverlays() {
+  var m = sceneMap(); if (!m) return;
+  var door = { x: 0.379, y: 0.248, w: 0.132, h: 0.462 };
+  ["doorTint", "doorLight", "doorPanel"].forEach(function (id) {
+    var el = $(id);
+    el.style.left = (m.ox + door.x * m.dw) + "px";
+    el.style.top = (m.oy + door.y * m.dh) + "px";
+    el.style.width = (door.w * m.dw) + "px";
+    el.style.height = (door.h * m.dh) + "px";
+  });
+}
+function applyDoorColor(name) {
+  var tint = $("doorTint");
+  if (!tint) return;
+  $("doorPanel").style.background = "linear-gradient(100deg,#ffffff," +
+    (DOOR_HEX[name] || DOOR_HEX.pink) + " 65%)";
+  if (!name || name === "pink" || !DOOR_HEX[name]) { tint.style.display = "none"; return; }
+  tint.style.background = DOOR_HEX[name];
+  tint.style.display = "block";
+  placeSceneOverlays();
+}
+window.addEventListener("resize", placeSceneOverlays);
+document.querySelectorAll("#doorSwatches button").forEach(function (b) {
+  b.onclick = function () {
+    changeSettings({ doorColor: b.dataset.door });
+    applyDoorColor(b.dataset.door);
+  };
+});
+function playDoorOpen() {
+  return new Promise(function (resolve) {
+    placeSceneOverlays();
+    $("joinBox").classList.add("opening");
+    setTimeout(resolve, 950);
+  });
+}
+var laughCount = 0;
+function bumpLaugh() {
+  laughCount += 1;
+  var meter = $("laughMeter");
+  meter.hidden = false;
+  $("laughFill").style.height = Math.min(100, laughCount / 20 * 100) + "%";
+  if (laughCount >= 20) {
+    laughCount = 0;
+    setTimeout(function () { $("laughFill").style.height = "0%"; }, 600);
+    setStatus(t("laughFull"));
+    var colors = ["#ff8fb8", "#5eead4", "#ffe066", "#b79ced", "#7be495"];
+    for (var i = 0; i < 70; i++) {
+      var c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = colors[i % colors.length];
+      c.style.animationDelay = (Math.random() * 0.5) + "s";
+      document.body.appendChild(c);
+      setTimeout(function (el) { el.remove(); }, 3200, c);
+    }
+  }
+}
+placeSceneOverlays();
+if (typeof room === "string" && room) {
+  fetch("/api/door?room=" + encodeURIComponent(room))
+    .then(function (r) { return r.json(); })
+    .then(function (d) { if (d && d.doorColor) applyDoorColor(d.doorColor); })
+    .catch(function () {});
+}
 $("joinBtn").onclick = async function () {
   if ($("joinBtn").disabled) return; // دوبار کلیک = دوبار ورود نمی‌شود
   $("joinBtn").disabled = true;
@@ -4574,6 +4732,7 @@ $("joinBtn").onclick = async function () {
   if (lobbyAudio) lobbyAudio.enabled = micPublish;
   camPublish = !!(lobbyCamOn && lobbyVideo && lobbyVideo.readyState === "live");
   if (lobbyVideo && lobbyVideo.readyState === "live") lobbyVideo.enabled = camPublish;
+  await playDoorOpen();
   document.body.classList.add("incall");
   $("joinBox").hidden = true;
   $("grid").hidden = false;
@@ -4888,6 +5047,7 @@ $("chatBtn").onclick = function () {
 };
 $("chatBackdrop").onclick = function () { $("chatSheet").hidden = true; };
 function showReaction(fromId, emoji) {
+  bumpLaugh();
   var tile = fromId === myId ? localTile : (peers.get(fromId) || {}).tile;
   if (!tile) return;
   var span = document.createElement("span");

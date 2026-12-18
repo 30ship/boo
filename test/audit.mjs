@@ -564,6 +564,9 @@ check("client stores resume token per room in sessionStorage",
     src.includes("#previewWrap { inset:auto;"));
   check("client door scene 3D shading",
     src.includes("DOOR_WEBP_B64") && src.includes('"/door.webp"'));
+  check("client door opens, stars, laugh meter, door colors",
+    src.includes("playDoorOpen") && src.includes('id="stars"') && src.includes("bumpLaugh") &&
+    src.includes("DOOR_COLORS") && src.includes('"/api/door"'));
   check("client classroom sheet present",
     src.includes('id="classSheet"') && src.includes('id="boardCanvas"') &&
     src.includes("function renderPoll()") && src.includes("function renderQa()"));
