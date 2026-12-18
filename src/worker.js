@@ -2060,12 +2060,12 @@ const PAGE = `<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>بو — اتاق تماس و کلاس گروهی</title>
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -2488,6 +2488,24 @@ const PAGE = `<!doctype html>
   .boardTools .swatch { width:32px; height:32px; border-radius:50%; padding:0;
                border:2px solid transparent; }
   .boardTools .swatch.active { border-color:#fff; }
+  /* موبایل و آیفون: بدون زوم خودکار سفری، دکمه‌های لمسی بزرگ، تخته‌ی بلند در حالت عمودی */
+  input, textarea, select { font-size:16px; }
+  body { -webkit-text-size-adjust:100%; overscroll-behavior:none; }
+  .sheetWrap .sheet { -webkit-overflow-scrolling:touch; }
+  @media (max-width:480px) {
+    #controls { gap:4px; padding:8px 10px; max-width:calc(100vw - 10px); }
+    #controls button { width:48px; height:48px; }
+    #floatChat { width:min(330px,86vw); right:8px; }
+    #chatSheet .sheet { height:min(80dvh,560px); }
+    .sheetWrap .sheet { padding-inline:16px; }
+    #classSheet.boardMode .sheet { padding-inline:10px; }
+    .classTabs button, .statusRow button { min-height:46px; }
+    .boardTools .swatch { width:40px; height:40px; }
+    .boardTools button.tool { min-height:44px; padding:10px 16px; }
+  }
+  @media (max-width:480px) and (orientation:portrait) {
+    #boardCanvas { aspect-ratio:3/4; max-height:62dvh; }
+  }
   .boardTools button.tool { border-radius:999px; padding:8px 14px; font-size:13px;
                font-weight:700; background:#181818; border:1px solid var(--line);
                color:var(--foam); }

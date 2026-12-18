@@ -544,6 +544,11 @@ check("client stores resume token per room in sessionStorage",
     src.includes("#classSheet.boardMode .sheet") &&
     src.includes('width="1600" height="900"') &&
     src.includes('classList.toggle("boardMode"'));
+  check("client iOS phone friendly",
+    src.includes("viewport-fit=cover") &&
+    src.includes("input, textarea, select { font-size:16px; }") &&
+    src.includes("@media (max-width:480px) and (orientation:portrait)") &&
+    src.includes("black-translucent"));
   check("client classroom sheet present",
     src.includes('id="classSheet"') && src.includes('id="boardCanvas"') &&
     src.includes("function renderPoll()") && src.includes("function renderQa()"));
