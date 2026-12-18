@@ -549,6 +549,9 @@ check("client stores resume token per room in sessionStorage",
     src.includes("input, textarea, select { font-size:16px; }") &&
     src.includes("@media (max-width:480px) and (orientation:portrait)") &&
     src.includes("black-translucent"));
+  check("client screen share resubscribes when tile missing",
+    src.includes("e2.state.sharing && !e2.screenTile") &&
+    src.includes("ui.video.muted = true;\n        ui.video.srcObject = entry.screenStream"));
   check("client classroom sheet present",
     src.includes('id="classSheet"') && src.includes('id="boardCanvas"') &&
     src.includes("function renderPoll()") && src.includes("function renderQa()"));

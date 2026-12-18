@@ -3517,6 +3517,7 @@ async function startSfu(existingPeers) {
         var ui = makeTile(entry.name + " · " + t("sharingBadge"), false);
         entry.screenTile = ui; entry.screenTile.tile.classList.add("spot");
         addFullscreenBtn(ui);
+        ui.video.muted = true;
         ui.video.srcObject = entry.screenStream;
         ui.empty.style.display = "none";
       }
@@ -4185,6 +4186,13 @@ function connectWs(isReconnect) {
       var e2 = peers.get(msg.id);
       if (e2) {
         e2.state = msg.state || {};
+        if (e2.state.sharing && !e2.screenTile) {
+          // اشتراک صفحه اعلام شده ولی کاشی نیامده: دوباره مشترک شو
+          (e2.tracks || []).forEach(function (x) {
+            if (x.slot === "screen") e2.subscribed.delete(x.trackName);
+          });
+          enqueue(function () { return subscribeTo({ id: e2.id }); });
+        }
         if (!e2.state.sharing && e2.screenTile) {
           e2.screenTile.tile.remove(); e2.screenTile = null; e2.screenStream = new MediaStream();
         }
@@ -4204,9 +4212,10 @@ function connectWs(isReconnect) {
       var seen = new Set();
       (msg.peers || []).forEach(function (peer) {
         seen.add(peer.id);
-        var existed = peers.has(peer.id);
         ensurePeer(peer);
-        if (!existed && peer.sessionId && peer.tracks.length) {
+        var entryNow = peers.get(peer.id);
+        if (peer.sessionId && peer.tracks.length && entryNow &&
+            peer.tracks.some(function (x) { return !entryNow.subscribed.has(x.trackName); })) {
           enqueue(function () { return subscribeTo(peer); });
         }
       });
