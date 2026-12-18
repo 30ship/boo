@@ -559,6 +559,11 @@ check("client stores resume token per room in sessionStorage",
   check("client Sullivan fur menus",
     src.includes("--fur1:#1d6f74") && src.includes("--fur1:#a8e6e0") &&
     src.includes(".sheetWrap .sheet, #controls, #floatChat"));
+  check("client Boo door scene on join page",
+    src.includes('id="doorScene"') && src.includes('src="/door.webp?v=1"') &&
+    src.includes("#previewWrap { inset:auto;"));
+  check("client door scene 3D shading",
+    src.includes("DOOR_WEBP_B64") && src.includes('"/door.webp"'));
   check("client classroom sheet present",
     src.includes('id="classSheet"') && src.includes('id="boardCanvas"') &&
     src.includes("function renderPoll()") && src.includes("function renderQa()"));
