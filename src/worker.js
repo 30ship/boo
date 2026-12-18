@@ -1722,9 +1722,9 @@ const ICONS = {
 };
 
 const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" role="img" aria-label="Boo">
-  <rect width="38" height="38" rx="9" fill="#241a45"/>
-  <rect x="10" y="4" width="18" height="30" rx="8" fill="#ff8fb8"/>
-  <rect x="13.5" y="7.5" width="11" height="23" rx="5.5" fill="#5ec8d8"/>
+  <rect width="38" height="38" rx="5" fill="#241a45"/>
+  <rect x="10" y="4" width="18" height="30" rx="3" fill="#ff8fb8"/>
+  <rect x="13.5" y="7.5" width="11" height="23" rx="2" fill="#5ec8d8"/>
   <circle cx="24.5" cy="19" r="1.8" fill="#fff3f8"/>
   <path d="M17.5 11a3.2 3.2 0 1 0 3 4.6 2.6 2.6 0 1 1-3-4.6z" fill="#fff3f8"/>
 </svg>`;
@@ -1743,13 +1743,13 @@ const MANIFEST = JSON.stringify({
   icons: [
     { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
     { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
-    { src: "/favicon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
+    { src: "/favicon.svg?v=2", sizes: "any", type: "image/svg+xml", purpose: "any" },
   ],
 });
 
 // سرویس‌ورکر فقط پوسته‌ی برنامه را کش می‌کند؛ هرگز رسانه یا API را نه.
 const SW_JS = `
-const CACHE = "boo-shell-v4";
+const CACHE = "boo-shell-v5";
 const SHELL = ["/", "/manifest.webmanifest", "/favicon.svg", "/icon-192.png",
   "/fonts/Vazirmatn-FD-Regular.woff2", "/fonts/Vazirmatn-FD-Bold.woff2"];
 self.addEventListener("install", (e) => {
@@ -2067,7 +2067,7 @@ const PAGE = `<!doctype html>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <script>try{if(localStorage.getItem("tamas-lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}
@@ -2092,6 +2092,7 @@ try{var bt=localStorage.getItem("boo-theme");if(bt!=="day"&&bt!=="night"){bt=win
            display:flex; align-items:center; gap:10px;
            background:linear-gradient(to bottom, rgba(0,0,0,.72), rgba(0,0,0,0)); }
   .mark { width:26px; height:26px; position:relative; flex:none; }
+  .mark svg { width:26px; height:26px; display:block; }
   .mark i { position:absolute; border-radius:50%; border:2.5px solid var(--amber); }
   .mark i:nth-child(1) { width:12px; height:12px; top:0; inset-inline-start:0; }
   .mark i:nth-child(2) { width:12px; height:12px; bottom:0; inset-inline-end:0; border-color:#f5f5f5; }
@@ -2574,7 +2575,7 @@ try{var bt=localStorage.getItem("boo-theme");if(bt!=="day"&&bt!=="night"){bt=win
 </head>
 <body>
 <header>
-  <div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="mark" aria-hidden="true"><svg viewBox="0 0 38 38"><rect width="38" height="38" rx="5" fill="#241a45"/><rect x="10" y="4" width="18" height="30" rx="3" fill="#ff8fb8"/><rect x="13.5" y="7.5" width="11" height="23" rx="2" fill="#5ec8d8"/><circle cx="24.5" cy="19" r="1.8" fill="#fff3f8"/><path d="M17.5 11a3.2 3.2 0 1 0 3 4.6 2.6 2.6 0 1 1-3-4.6z" fill="#fff3f8"/></svg></div>
   <h1><span data-i18n="appName">بو</span><small data-i18n="tagline">اتاق تماس و کلاس گروهی خودمون</small></h1>
   <span id="status">آماده‌ای؟</span>
   <button id="themeBtn" type="button" aria-label="Day / night">🌙</button>
