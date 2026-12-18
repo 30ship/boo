@@ -2445,6 +2445,8 @@ const PAGE = `<!doctype html>
                border-radius:12px; padding:10px 14px; flex:none; }
   /* کلاس: نظرسنجی، پرسش‌وپاسخ، یادداشت، تخته */
   #classSheet .sheet { text-align:start; }
+  #classSheet.boardMode .sheet { max-width:min(1180px,97vw); max-height:96dvh;
+               padding-inline:14px; }
   .classTabs { display:flex; gap:6px; margin:10px 0 14px; flex-wrap:wrap; }
   .classTabs button { flex:1; min-width:70px; padding:10px 6px; border-radius:12px;
                background:#181818; border:1px solid var(--line); font-size:13.5px;
@@ -2479,7 +2481,7 @@ const PAGE = `<!doctype html>
                font-weight:700; color:var(--mist); }
   .statusRow button.active { color:var(--amber); border-color:var(--amber);
                background:rgba(255,184,77,.12); }
-  #boardCanvas { width:100%; aspect-ratio:16/10; background:#101010;
+  #boardCanvas { width:100%; aspect-ratio:16/9; max-height:68dvh; background:#101010;
                border:1px solid var(--line); border-radius:16px; touch-action:none;
                display:block; }
   .boardTools { display:flex; gap:7px; align-items:center; margin:10px 0; flex-wrap:wrap; }
@@ -2624,7 +2626,7 @@ const PAGE = `<!doctype html>
       <p class="hint" id="notesHint"></p>
     </div>
     <div class="classPane" id="pane-board" hidden>
-      <canvas id="boardCanvas" width="960" height="600"></canvas>
+      <canvas id="boardCanvas" width="1600" height="900"></canvas>
       <div class="boardTools" id="boardTools">
         <button type="button" class="tool" id="boardShowBtn" hidden><span data-i18n="boardShow">نمایش به همه</span></button>
         <button type="button" class="tool" id="boardClearBtn" hidden><span data-i18n="boardClear">پاک کردن تخته</span></button>
@@ -3873,6 +3875,7 @@ function switchClassPane(pane) {
   ["poll", "qa", "notes", "board"].forEach(function (name) {
     $("pane-" + name).hidden = name !== pane;
   });
+  $("classSheet").classList.toggle("boardMode", pane === "board");
   if (pane === "board") redrawBoard();
 }
 function syncClassUi() {
@@ -4823,9 +4826,9 @@ $("boardClearBtn").onclick = function () { wsSend({ type: "board-clear" }); };
   function flush(force) {
     if (points.length < 2) return;
     if (!force && Date.now() - lastSent < 80 && points.length < 24) return;
-    var stroke = { points: points, color: boardColor, width: 3 };
+    var stroke = { points: points, color: boardColor, width: 5 };
     boardStrokes.push(stroke);
-    wsSend({ type: "board-stroke", points: points, color: boardColor, width: 3 });
+    wsSend({ type: "board-stroke", points: points, color: boardColor, width: 5 });
     points = [points[points.length - 1]];
     lastSent = Date.now();
   }
@@ -4840,7 +4843,7 @@ $("boardClearBtn").onclick = function () { wsSend({ type: "board-clear" }); };
     var prev = points[points.length - 1];
     points.push(pt);
     drawStroke(canvas.getContext("2d"),
-      { points: [prev, pt], color: boardColor, width: 3 },
+      { points: [prev, pt], color: boardColor, width: 5 },
       canvas.width, canvas.height);
     flush(false);
   });

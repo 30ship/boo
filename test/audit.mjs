@@ -540,6 +540,10 @@ check("client stores resume token per room in sessionStorage",
     src.includes("function syncFloatChat()") && src.includes("sharingActive()"));
   check("client classroom render guards pre-init vars",
     src.includes("if (!classQa || !classQa.length)"));
+  check("client whiteboard expands sheet wide",
+    src.includes("#classSheet.boardMode .sheet") &&
+    src.includes('width="1600" height="900"') &&
+    src.includes('classList.toggle("boardMode"'));
   check("client classroom sheet present",
     src.includes('id="classSheet"') && src.includes('id="boardCanvas"') &&
     src.includes("function renderPoll()") && src.includes("function renderQa()"));
