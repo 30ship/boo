@@ -2644,7 +2644,7 @@ try{var bt=localStorage.getItem("boo-theme");if(bt!=="day"&&bt!=="night"){bt=win
         <button type="button" id="lobbyCam"><span data-i18n="camera">دوربین</span><span class="st" id="lobbyCamState"></span></button>
       </div>
       <input id="name" data-i18n-ph="namePh" placeholder="اسمت" maxlength="24" autocomplete="name">
-      <button class="primary" id="joinBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span data-i18n="joinBtn">ورود به تماس</span></button>
+      <button class="primary" id="joinBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span data-i18n="joinBtn">ورود به اتاق</span></button>
       <p id="roomHint"><button type="button" id="lobbySettingsBtn"><span data-i18n="roomSettings">تنظیمات اتاق</span></button></p>
       <div id="joinByCode">
         <input id="codeInput" data-i18n-ph="codePh" placeholder="کد اتاق یا لینک دعوت" maxlength="300" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr">
@@ -2868,7 +2868,7 @@ var $ = function (id) { return document.getElementById(id); };
 var STRINGS = {
   fa: {
     title: "بو — اتاق تماس و کلاس گروهی", appName: "بو", tagline: "اتاق تماس و کلاس گروهی خودمون",
-        namePh: "اسمت", joinBtn: "ورود به تماس", guest: "مهمان", you: "تو",
+        namePh: "اسمت", joinBtn: "ورود به اتاق", guest: "مهمان", you: "تو",
     roomCode: "کد اتاق", copyCode: "کپی کد اتاق", copied: "کپی شد",
     joinByCode: "ورود با کد", codePh: "کد اتاق یا لینک دعوت",
     codeInvalid: "این کد درست نیست؛ کد اتاق رو کامل وارد کن یا لینک دعوت رو بچسبون.",
@@ -2994,7 +2994,7 @@ var STRINGS = {
   },
   en: {
     title: "Boo — group call classroom", appName: "Boo", tagline: "Our own group call classroom",
-        namePh: "Your name", joinBtn: "Join call", guest: "Guest", you: "you",
+        namePh: "Your name", joinBtn: "Join room", guest: "Guest", you: "you",
     roomCode: "Room code", copyCode: "Copy room code", copied: "Copied",
     joinByCode: "Join by code", codePh: "Room code or invite link",
     codeInvalid: "That code is not valid; enter the full room code or paste the invite link.",
