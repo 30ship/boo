@@ -2616,42 +2616,6 @@ try{var bt=localStorage.getItem("boo-theme");if(bt!=="day"&&bt!=="night"){bt=win
   html[data-theme="night"] #controls,
   html[data-theme="night"] #floatChat { color:#f2fbfa; }
   html[data-theme="night"] .sheetWrap .sheet .hint { color:#cfeeea; }
-  /* صحنه‌ی درِ بو در صفحه‌ی ورود */
-  #doorScene { position:absolute; top:0; inset-inline:0; width:100%;
-    height:calc(100% - 210px); object-fit:cover; object-position:center 38%; }
-  html[data-theme="day"] #doorScene { filter:brightness(1.28) saturate(.82); }
-  #stars { position:absolute; inset:0; pointer-events:none; opacity:0;
-    transition:opacity 1s; z-index:1;
-    background:
-      radial-gradient(3px 3px at 8% 12%, #fff 50%, transparent 51%),
-      radial-gradient(2.6px 2.6px at 22% 30%, #ffe9f4 50%, transparent 51%),
-      radial-gradient(3.4px 3.4px at 38% 8%, #fff 50%, transparent 51%),
-      radial-gradient(2.4px 2.4px at 55% 22%, #d9f6ff 50%, transparent 51%),
-      radial-gradient(3px 3px at 68% 10%, #fff 50%, transparent 51%),
-      radial-gradient(2.8px 2.8px at 82% 28%, #ffe9f4 50%, transparent 51%),
-      radial-gradient(3.6px 3.6px at 93% 14%, #fff 50%, transparent 51%),
-      radial-gradient(2.4px 2.4px at 15% 48%, #fff 50%, transparent 51%),
-      radial-gradient(2.8px 2.8px at 88% 46%, #d9f6ff 50%, transparent 51%),
-      radial-gradient(2.2px 2.2px at 47% 38%, #fff 50%, transparent 51%);
-    animation:twinkle 2.8s ease-in-out infinite alternate; }
-  html[data-theme="night"] #stars { opacity:1; filter:drop-shadow(0 0 4px #fff); }
-  @keyframes twinkle { from { filter:brightness(.75); } to { filter:brightness(1.3); } }
-  #doorTint { position:absolute; pointer-events:none; z-index:2; display:none;
-    border-radius:6px; mix-blend-mode:color; opacity:.72; }
-  #doorLight { position:absolute; pointer-events:none; z-index:2; opacity:0;
-    border-radius:6px; transition:opacity .45s;
-    background:radial-gradient(ellipse at center, #fff8e0 0%, #ffe9a8 55%, rgba(255,220,140,.25) 100%);
-    box-shadow:0 0 90px 34px rgba(255,232,170,.75); }
-  #doorPanel { position:absolute; pointer-events:none; z-index:3; opacity:0;
-    border-radius:6px; transform-origin:left center;
-    background:linear-gradient(100deg,#fff0f6,#ffd9ea 60%,#f6b8d0);
-    border:3px solid #e58bb2;
-    transition:transform .85s cubic-bezier(.3,.7,.3,1), opacity .2s; }
-  #joinBox.opening #doorPanel { opacity:1; transform:perspective(700px) rotateY(-74deg); }
-  #joinBox.opening #doorLight { opacity:1; }
-  #doorSwatches button { width:34px; height:34px; border-radius:50%; padding:0;
-    border:2px solid rgba(0,0,0,.18); }
-  #doorSwatches button.active { border-color:var(--foam); box-shadow:0 0 0 2px var(--amber); }
   #laughMeter { position:fixed; z-index:22; inset-inline-start:14px;
     top:calc(168px + env(safe-area-inset-top)); width:34px; height:118px;
     border-radius:17px; border:2px solid #c99700; overflow:hidden;
@@ -2664,19 +2628,6 @@ try{var bt=localStorage.getItem("boo-theme");if(bt!=="day"&&bt!=="night"){bt=win
   .confetti { position:fixed; z-index:60; top:-14px; width:9px; height:14px;
     pointer-events:none; animation:confFall 2.4s ease-in forwards; }
   @keyframes confFall { to { transform:translateY(105dvh) rotate(720deg); opacity:.85; } }
-  #joinBox { background:var(--wall); }
-  #joinBox::after { display:none; }
-  #previewWrap { inset:auto; top:calc(66px + env(safe-area-inset-top));
-    inset-inline-start:14px; width:min(230px,50vw); aspect-ratio:4/3;
-    border-radius:18px; border:3px solid #8b98a6;
-    box-shadow:0 14px 34px rgba(0,0,0,.45); z-index:3; }
-  #previewEmpty span { width:72px; height:72px; font-size:34px; }
-  #lobbyBar { background:var(--chip); backdrop-filter:blur(10px);
-    border:1px solid var(--line); border-radius:26px; padding:14px;
-    box-shadow:0 18px 44px rgba(0,0,0,.35); }
-  @media (max-width:480px) {
-    #previewWrap { width:min(168px,44vw); top:calc(60px + env(safe-area-inset-top)); }
-  }
   .stepper, .toggleRow { background:var(--surface2); color:var(--foam); border-color:var(--line); }
   html[data-theme="day"] .sheetWrap .sheet .hint { color:#5c4a8a; }
   html[data-theme="day"] .sheetWrap .sheet .st { color:#5c4a8a; }
@@ -2693,11 +2644,6 @@ try{var bt=localStorage.getItem("boo-theme");if(bt!=="day"&&bt!=="night"){bt=win
 </header>
 <main>
   <section id="joinBox">
-    <img id="doorScene" src="/door.webp?v=1" alt="" aria-hidden="true">
-    <div id="stars" aria-hidden="true"></div>
-    <div id="doorTint" aria-hidden="true"></div>
-    <div id="doorLight" aria-hidden="true"></div>
-    <div id="doorPanel" aria-hidden="true"></div>
     
     <div id="previewWrap"><video id="preview" autoplay playsinline muted></video>
       <div id="previewEmpty"><span id="previewAvatar">؟</span></div></div>
@@ -2876,16 +2822,6 @@ try{var bt=localStorage.getItem("boo-theme");if(bt!=="day"&&bt!=="night"){bt=win
       </div>
       <div class="stepper"><span data-i18n="maxPeople">حداکثر نفرات</span>
         <span class="ctl"><button type="button" id="maxMinus" aria-label="-">−</button><b id="maxVal">8</b><button type="button" id="maxPlus" aria-label="+">+</button></span>
-      </div>
-      <div class="stepper"><span data-i18n="doorColor">رنگ در</span>
-        <span class="ctl" id="doorSwatches">
-          <button type="button" data-door="pink" style="background:#ff8fb8" aria-label="pink"></button>
-          <button type="button" data-door="mint" style="background:#7be4c3" aria-label="mint"></button>
-          <button type="button" data-door="sky" style="background:#7ec8f7" aria-label="sky"></button>
-          <button type="button" data-door="lavender" style="background:#b79ced" aria-label="lavender"></button>
-          <button type="button" data-door="peach" style="background:#ffb27a" aria-label="peach"></button>
-          <button type="button" data-door="lemon" style="background:#ffe066" aria-label="lemon"></button>
-        </span>
       </div>
       <button id="closeSettingsBtn" class="ghost"><span data-i18n="close">بستن</span></button>
     </div>
@@ -3965,9 +3901,8 @@ function applyRoomSettings(s) {
     e2ee: !!s.e2ee,
     publicRoom: !!s.publicRoom,
     hasPassword: !!s.hasPassword,
-    doorColor: DOOR_HEX[s.doorColor] ? s.doorColor : "pink",
+    doorColor: s.doorColor || "pink",
   };
-  applyDoorColor(roomSettings.doorColor);
   roomLocked = roomSettings.locked;
   $("chatBtn").style.display = roomSettings.chatOn ? "" : "none";
   if (!roomSettings.chatOn) { $("chatSheet").hidden = true; $("floatChat").classList.remove("show"); }
@@ -3986,9 +3921,6 @@ function syncSettingsSheet() {
   $("setChatBtn").classList.toggle("active", s.chatOn);
   $("setChatState").textContent = s.chatOn ? t("on") : t("off");
   $("maxVal").textContent = s.maxPeers;
-  document.querySelectorAll("#doorSwatches button").forEach(function (b) {
-    b.classList.toggle("active", b.dataset.door === (s.doorColor || "pink"));
-  });
   $("setE2eeBtn").classList.toggle("active", !!s.e2ee);
   $("setE2eeState").textContent = s.e2ee ? t("on") : t("off");
   // وسط تماس عوض نمی‌شود؛ فقط سازنده‌ی اتاق در لابی انتخابش می‌کند.
@@ -4618,51 +4550,6 @@ lobbyReady = (async function () {
   syncLobby();
 })();
 
-var DOOR_HEX = { pink: "#ff8fb8", mint: "#3fd9a4", sky: "#4db2f0",
-  lavender: "#9a7be0", peach: "#ff9a4d", lemon: "#ffd21f" };
-function sceneMap() {
-  var box = $("joinBox"), img = $("doorScene");
-  if (!box || !img) return null;
-  var w = box.clientWidth, h = Math.max(0, box.clientHeight - 210);
-  var scale = Math.max(w / 1440, h / 810);
-  var dw = 1440 * scale, dh = 810 * scale;
-  return { ox: (w - dw) / 2, oy: (h - dh) * 0.38, dw: dw, dh: dh };
-}
-function placeSceneOverlays() {
-  var m = sceneMap(); if (!m) return;
-  var door = { x: 0.379, y: 0.248, w: 0.132, h: 0.462 };
-  ["doorTint", "doorLight", "doorPanel"].forEach(function (id) {
-    var el = $(id);
-    el.style.left = (m.ox + door.x * m.dw) + "px";
-    el.style.top = (m.oy + door.y * m.dh) + "px";
-    el.style.width = (door.w * m.dw) + "px";
-    el.style.height = (door.h * m.dh) + "px";
-  });
-}
-function applyDoorColor(name) {
-  var tint = $("doorTint");
-  if (!tint) return;
-  $("doorPanel").style.background = "linear-gradient(100deg,#ffffff," +
-    (DOOR_HEX[name] || DOOR_HEX.pink) + " 65%)";
-  if (!name || name === "pink" || !DOOR_HEX[name]) { tint.style.display = "none"; return; }
-  tint.style.background = DOOR_HEX[name];
-  tint.style.display = "block";
-  placeSceneOverlays();
-}
-window.addEventListener("resize", placeSceneOverlays);
-document.querySelectorAll("#doorSwatches button").forEach(function (b) {
-  b.onclick = function () {
-    changeSettings({ doorColor: b.dataset.door });
-    applyDoorColor(b.dataset.door);
-  };
-});
-function playDoorOpen() {
-  return new Promise(function (resolve) {
-    placeSceneOverlays();
-    $("joinBox").classList.add("opening");
-    setTimeout(resolve, 950);
-  });
-}
 var laughCount = 0;
 function bumpLaugh() {
   laughCount += 1;
@@ -4684,13 +4571,6 @@ function bumpLaugh() {
       setTimeout(function (el) { el.remove(); }, 3200, c);
     }
   }
-}
-placeSceneOverlays();
-if (typeof room === "string" && room) {
-  fetch("/api/door?room=" + encodeURIComponent(room))
-    .then(function (r) { return r.json(); })
-    .then(function (d) { if (d && d.doorColor) applyDoorColor(d.doorColor); })
-    .catch(function () {});
 }
 $("joinBtn").onclick = async function () {
   if ($("joinBtn").disabled) return; // دوبار کلیک = دوبار ورود نمی‌شود
@@ -4732,7 +4612,6 @@ $("joinBtn").onclick = async function () {
   if (lobbyAudio) lobbyAudio.enabled = micPublish;
   camPublish = !!(lobbyCamOn && lobbyVideo && lobbyVideo.readyState === "live");
   if (lobbyVideo && lobbyVideo.readyState === "live") lobbyVideo.enabled = camPublish;
-  await playDoorOpen();
   document.body.classList.add("incall");
   $("joinBox").hidden = true;
   $("grid").hidden = false;
